@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Secure Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>🔐 Secure Login</h2>
+    <p class="subtitle">This module uses SQL Injection detection and safe query handling.</p>
+
+    <form method="post">
+        <input type="text" name="username" placeholder="Enter Username" required>
+        <input type="password" name="password" placeholder="Enter Password" required>
+        <button type="submit">Login Securely</button>
+    </form>
+
+    {% if message %}
+        <p class="message 
+            {% if 'successful' in message %}success
+            {% elif 'blocked' in message %}warning
+            {% else %}error{% endif %}">
+            {{ message }}
+        </p>
+    {% endif %}
+
+    <div class="info-box">
+        <strong>Security Features:</strong><br>
+        ✔ SQL Injection Detection<br>
+        ✔ Prepared Statements<br>
+        ✔ Attack Logging<br>
+        ✔ Secure Password Verification
+    </div>
+
+    <a class="footer-link" href="/">← Back to Home</a>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

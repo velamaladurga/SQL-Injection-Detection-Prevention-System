@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SQL Injection Security System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>SQL Injection Detection & Prevention System</h1>
+        <p>Select a module:</p>
+
+        <a class="btn" href="/register">Register</a>
+        <a class="btn" href="/secure_login">Secure Login</a>
+        <a class="btn" href="/vulnerable_login">Vulnerable Login</a>
+        <a class="btn" href="/dashboard">Admin Dashboard</a>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

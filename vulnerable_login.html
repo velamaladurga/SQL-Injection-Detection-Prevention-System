@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Vulnerable Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>⚠️ Vulnerable Login</h2>
+    <p class="subtitle">This module is intentionally insecure for SQL Injection demonstration only.</p>
+
+    <form method="post">
+        <input type="text" name="username" placeholder="Enter Username">
+        <input type="text" name="password" placeholder="Enter Password">
+        <button type="submit">Login</button>
+    </form>
+
+    {% if message %}
+        <p class="message 
+            {% if 'bypassed' in message %}warning
+            {% elif 'Error' in message %}error
+            {% else %}info{% endif %}">
+            {{ message }}
+        </p>
+    {% endif %}
+
+    <div class="info-box">
+        <strong>Educational Warning:</strong><br>
+        This page demonstrates insecure SQL query construction. It should only be used in a local lab environment
+        for academic understanding of SQL Injection vulnerabilities.
+    </div>
+
+    <a class="footer-link" href="/">← Back to Home</a>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

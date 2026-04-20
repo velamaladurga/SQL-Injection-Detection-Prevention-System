@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attack Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <h2>📊 SQL Injection Attack Dashboard</h2>
+    <p class="subtitle">Monitor blocked attack attempts and suspicious payload activity.</p>
+
+    <div class="info-box">
+        <strong>Dashboard Purpose:</strong><br>
+        This panel displays detected SQL Injection attempts, request payloads, attack types,
+        severity levels, and timestamps for security monitoring and analysis.
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>IP Address</th>
+                <th>Endpoint</th>
+                <th>Payload</th>
+                <th>Attack Type</th>
+                <th>Severity</th>
+                <th>Timestamp</th>
+            </tr>
+
+            {% for log in logs %}
+            <tr>
+                <td>{{ log['id'] }}</td>
+                <td>{{ log['ip_address'] }}</td>
+                <td>{{ log['endpoint'] }}</td>
+                <td>{{ log['payload'] }}</td>
+                <td>{{ log['attack_type'] }}</td>
+                <td>
+                    {% if log['severity'] == 'High' %}
+                        <span class="badge badge-high">High</span>
+                    {% elif log['severity'] == 'Medium' %}
+                        <span class="badge badge-medium">Medium</span>
+                    {% else %}
+                        <span class="badge badge-low">{{ log['severity'] }}</span>
+                    {% endif %}
+                </td>
+                <td>{{ log['timestamp'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+
+    <a class="footer-link" href="/">← Back to Home</a>
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
